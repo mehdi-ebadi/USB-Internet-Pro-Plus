@@ -8,7 +8,7 @@ if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
 }
 
 $form = New-Object Windows.Forms.Form
-$appVersion = "1.0.6-free"
+$appVersion = "1.0.7-free"
 $form.Text = "USB Internet Pro Plus | نسخه رایگان $appVersion"
 $form.Size = New-Object Drawing.Size(1000,850)
 $form.StartPosition = "CenterScreen"
@@ -27,7 +27,7 @@ $ht.ForeColor = [Drawing.Color]::White
 $ht.Font = New-Object Drawing.Font("Segoe UI",18,[Drawing.FontStyle]::Bold)
 $header.Controls.Add($ht)
 $hs = New-Object Windows.Forms.Label
-$hs.Text = "مدیریت اینترنت USB و دسترسی به فایل‌های گوشی اندروید"
+$hs.Text = "اتصال یک‌کلیکی به اینترنت و مشاهده حافظه گوشی اندروید"
 $hs.Location = New-Object Drawing.Point(22,50); $hs.Size = New-Object Drawing.Size(850,25)
 $hs.ForeColor = [Drawing.Color]::White; $header.Controls.Add($hs)
 
@@ -82,7 +82,7 @@ $storagePanel.Location=New-Object Drawing.Point(22,378); $storagePanel.Size=New-
 $storagePanel.BackColor=[Drawing.Color]::White
 $storagePanel.BorderStyle="FixedSingle"; $form.Controls.Add($storagePanel)
 $storagePanel.Controls.Add((MakeLabel "بخش دوم: حافظه و انتقال فایل گوشی" 14 7 830 25 12))
-$storagePanel.Controls.Add((MakeLabel "گوشی را باز (Unlock) کنید و در اعلان USB، گزینه «انتقال فایل / File Transfer (MTP)» را انتخاب کنید." 14 37 830 35 9))
+$storagePanel.Controls.Add((MakeLabel "با یک کلیک، حالت انتقال فایل (MTP) به‌صورت خودکار فعال و حافظه گوشی باز می‌شود." 14 37 830 35 9))
 $browse=MakeButton "باز کردن حافظه گوشی و مدیریت فایل‌ها" 14 79 830 ([Drawing.Color]::FromArgb(124,58,237))
 $storagePanel.Controls.Add($browse)
 
@@ -146,11 +146,11 @@ $homeStatusPanel.Controls.Add($homeStatus)
 $homeDevice = MakeLabel "دستگاه: هنوز شناسایی نشده" 18 54 420 25 10
 $homeNetwork = MakeLabel "شبکه: در انتظار بررسی" 465 54 410 25 10
 $homeStatusPanel.Controls.AddRange(@($homeDevice,$homeNetwork))
-$homeTip = MakeLabel "برای اینترنت، گزینه USB tethering را در گوشی روشن کنید." 18 88 860 24 9
+$homeTip = MakeLabel "یک‌بار USB debugging را در گوشی فعال کنید؛ سپس اتصال و حافظه با یک کلیک انجام می‌شود." 18 88 860 24 9
 $homeTip.ForeColor = [Drawing.Color]::DimGray
 $homeStatusPanel.Controls.Add($homeTip)
 
-$homeConnect = MakeButton "بررسی و راه‌اندازی اینترنت" 18 278 900 ([Drawing.Color]::FromArgb(37,99,235))
+$homeConnect = MakeButton "اتصال یک‌کلیکی به اینترنت (فقط بار اول یک تأیید روی گوشی)" 18 278 900 ([Drawing.Color]::FromArgb(37,99,235))
 $homeConnect.Height = 58
 $homeConnect.Font = New-Object Drawing.Font("Segoe UI",13,[Drawing.FontStyle]::Bold)
 $homePage.Controls.Add($homeConnect)
@@ -161,7 +161,7 @@ $homeActions.Size = New-Object Drawing.Size(900,102)
 $homeActions.BackColor = [Drawing.Color]::White
 $homeActions.BorderStyle = "FixedSingle"
 $homePage.Controls.Add($homeActions)
-$homeFiles = MakeButton "باز کردن حافظه گوشی" 16 24 420 ([Drawing.Color]::FromArgb(124,58,237))
+$homeFiles = MakeButton "مشاهده حافظه گوشی (یک کلیک)" 16 24 420 ([Drawing.Color]::FromArgb(124,58,237))
 $homeHelp = MakeButton "راهنمای اتصال" 458 24 420 ([Drawing.Color]::FromArgb(71,85,105))
 $homeActions.Controls.AddRange(@($homeFiles,$homeHelp))
 
@@ -175,8 +175,8 @@ $stepsTitle = MakeLabel "سه قدم ساده برای اتصال" 16 8 860 25 1
 $stepsTitle.Font = New-Object Drawing.Font("Segoe UI",11,[Drawing.FontStyle]::Bold)
 $homeSteps.Controls.Add($stepsTitle)
 $step1 = MakeLabel "۱. گوشی را با کابل دیتادار وصل و قفل آن را باز کنید." 16 42 860 23 9
-$step2 = MakeLabel "۲. در تنظیمات یا اعلان گوشی، USB tethering را روشن کنید." 16 72 860 23 9
-$step3 = MakeLabel "۳. دکمه آبی بالا را بزنید تا اتصال بررسی شود." 16 102 860 23 9
+$step2 = MakeLabel "۲. یک‌بار USB debugging را فعال کنید و پیام «Allow USB debugging» روی گوشی را تأیید کنید." 16 72 860 23 9
+$step3 = MakeLabel "۳. از این پس دکمه آبی، اینترنت را یک‌کلیکی وصل و دکمه حافظه، فایل‌ها را باز می‌کند." 16 102 860 23 9
 $homeSteps.Controls.AddRange(@($step1,$step2,$step3))
 
 $homeFooter = MakeLabel "نسخه رایگان | بدون اشتراک و فعال‌سازی | برای مدیریت فایل، گوشی باید روی MTP باشد." 18 632 900 24 8
@@ -185,6 +185,131 @@ $homePage.Controls.Add($homeFooter)
 
 $script:adapters=@(); $script:report=""
 function AddLog($s) { $line="[$(Get-Date -Format HH:mm:ss)] $s"; $log.AppendText($line+[Environment]::NewLine); $script:report += $line+[Environment]::NewLine }
+
+# ================= ADB (Android Debug Bridge) helper layer =================
+# هدف: اتصال یک‌کلیکی به اینترنت و مشاهده حافظه گوشی.
+# تنها تأیید لازم، پیام «Allow USB debugging» روی گوشی است که فقط یک‌بار نمایش داده می‌شود.
+$script:AdbPath = $null
+
+function Find-Adb {
+  $cands = New-Object System.Collections.Generic.List[string]
+  if($PSScriptRoot){
+    [void]$cands.Add((Join-Path $PSScriptRoot "platform-tools\adb.exe"))
+    [void]$cands.Add((Join-Path $PSScriptRoot "adb.exe"))
+  }
+  [void]$cands.Add((Join-Path $env:LOCALAPPDATA "USB Internet Pro Plus\platform-tools\adb.exe"))
+  [void]$cands.Add((Join-Path $env:LOCALAPPDATA "Android\Sdk\platform-tools\adb.exe"))
+  [void]$cands.Add((Join-Path $env:USERPROFILE "AppData\Local\Android\Sdk\platform-tools\adb.exe"))
+  if($env:ProgramFiles){ [void]$cands.Add((Join-Path $env:ProgramFiles "platform-tools\adb.exe")) }
+  if(${env:ProgramFiles(x86)}){ [void]$cands.Add((Join-Path ${env:ProgramFiles(x86)} "platform-tools\adb.exe")) }
+  foreach($c in $cands){ if($c -and (Test-Path -LiteralPath $c)){ return $c } }
+  $cmd = Get-Command adb.exe -ErrorAction SilentlyContinue
+  if($cmd){ return $cmd.Source }
+  return $null
+}
+
+function Install-PlatformTools {
+  $dest = Join-Path $env:LOCALAPPDATA "USB Internet Pro Plus\platform-tools"
+  $adb = Join-Path $dest "adb.exe"
+  if(Test-Path -LiteralPath $adb){ return $adb }
+  $urls = @(
+    "https://dl.google.com/android/repository/platform-tools-latest-windows.zip",
+    "https://dl-ssl.google.com/android/repository/platform-tools-latest-windows.zip"
+  )
+  try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+  $tmp = Join-Path $env:TEMP ("platform-tools-" + [guid]::NewGuid().ToString("N") + ".zip")
+  $ok = $false
+  foreach($u in $urls){
+    try {
+      AddLog "دانلود ADB از $u ..."
+      Invoke-WebRequest -Uri $u -OutFile $tmp -UseBasicParsing -TimeoutSec 180
+      if((Test-Path -LiteralPath $tmp) -and ((Get-Item -LiteralPath $tmp).Length -gt 100000)){ $ok = $true; break }
+    } catch { AddLog "دانلود ناموفق: $($_.Exception.Message)" }
+  }
+  if(-not $ok){ AddLog "نصب خودکار ADB ممکن نشد (اینترنت یا دسترسی مسدود است)."; return $null }
+  try {
+    $extract = Join-Path $env:TEMP ("pt-" + [guid]::NewGuid().ToString("N"))
+    Expand-Archive -LiteralPath $tmp -DestinationPath $extract -Force
+    $inner = Join-Path $extract "platform-tools"
+    if(-not (Test-Path -LiteralPath $inner)){ $inner = $extract }
+    New-Item -ItemType Directory -Path $dest -Force | Out-Null
+    Copy-Item -Path (Join-Path $inner "*") -Destination $dest -Recurse -Force
+    Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $extract -Recurse -Force -ErrorAction SilentlyContinue
+    if(Test-Path -LiteralPath $adb){ AddLog "ADB نصب شد: $adb"; return $adb }
+  } catch { AddLog "استخراج ADB ناموفق: $($_.Exception.Message)" }
+  return $null
+}
+
+function Invoke-Adb {
+  param([string[]]$Arguments, [int]$TimeoutSec = 25)
+  if(-not $script:AdbPath){ return [pscustomobject]@{ Ok=$false; Output="ADB در دسترس نیست."; Code=-1 } }
+  try {
+    $argStr = ($Arguments | ForEach-Object { if($_ -match '\s'){ '"' + ($_ -replace '"','\"') + '"' } else { $_ } }) -join ' '
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $script:AdbPath
+    $psi.Arguments = $argStr
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $p = [System.Diagnostics.Process]::Start($psi)
+    $out = $p.StandardOutput.ReadToEnd()
+    $err = $p.StandardError.ReadToEnd()
+    if(-not $p.WaitForExit($TimeoutSec * 1000)){ try { $p.Kill() } catch {} }
+    $text = (($out + $err) -replace "`r`n","`n").Trim()
+    return [pscustomobject]@{ Ok=($p.ExitCode -eq 0); Output=$text; Code=$p.ExitCode }
+  } catch { return [pscustomobject]@{ Ok=$false; Output=$_.Exception.Message; Code=-1 } }
+}
+
+function Get-AdbDeviceState {
+  $r = Invoke-Adb -Arguments @("devices")
+  if(-not $r.Ok){ return "no-adb" }
+  foreach($line in ($r.Output -split "`n")){
+    if($line -match "^\s*(\S+)\s+(device|unauthorized|offline|authorizing|recovery|sideload)\s*$"){ return $matches[2] }
+  }
+  return "no-device"
+}
+
+function Ensure-AdbDevice {
+  param([int]$WaitSeconds = 60)
+  if(-not $script:AdbPath){ $script:AdbPath = Find-Adb }
+  if(-not $script:AdbPath){ $script:AdbPath = Install-PlatformTools }
+  if(-not $script:AdbPath){ return "no-adb" }
+  Invoke-Adb -Arguments @("start-server") | Out-Null
+  $st = Get-AdbDeviceState
+  if($st -eq "unauthorized"){
+    AddLog "گوشی در حالت unauthorized است؛ منتظر تأیید «Allow USB debugging» روی گوشی هستم."
+    $waited = 0
+    while($waited -lt $WaitSeconds){
+      Start-Sleep -Seconds 2; $waited += 2
+      try { [Windows.Forms.Application]::DoEvents() } catch {}
+      $st = Get-AdbDeviceState
+      if($st -eq "device" -or $st -eq "no-device"){ break }
+    }
+  }
+  return $st
+}
+
+function Enable-UsbTethering {
+  foreach($fn in @("rndis,adb","rndis")){
+    $r = Invoke-Adb -Arguments @("shell","svc","usb","setFunctions",$fn)
+    if($r.Ok -and $r.Output -notmatch "Exception|Error|denied"){ AddLog "USB tethering فعال شد (functions=$fn)."; return $true }
+    AddLog "تلاش tethering با '$fn' نتیجه نداد: $($r.Output)"
+  }
+  Invoke-Adb -Arguments @("shell","am","start","-a","android.settings.TETHER_SETTINGS") | Out-Null
+  AddLog "تنظیمات Tethering روی گوشی باز شد؛ در صورت نیاز آن را روشن کنید."
+  return $false
+}
+
+function Set-UsbFileTransfer {
+  foreach($fn in @("mtp,adb","mtp")){
+    $r = Invoke-Adb -Arguments @("shell","svc","usb","setFunctions",$fn)
+    if($r.Ok -and $r.Output -notmatch "Exception|Error|denied"){ AddLog "حالت انتقال فایل (MTP) فعال شد (functions=$fn)."; return $true }
+    AddLog "تلاش MTP با '$fn' نتیجه نداد: $($r.Output)"
+  }
+  return $false
+}
 $copyLog.Add_Click({
  try {
   if([string]::IsNullOrWhiteSpace($log.Text)){ AddLog "گزارشی برای کپی وجود ندارد."; return }
@@ -300,15 +425,15 @@ $diag.Add_Click({
 })
 $guide.Add_Click({
  [Windows.Forms.MessageBox]::Show(
- "راهنمای عیب‌یابی اتصال USB`r`n`r`n۱) گوشی را با کابل دیتادار به رایانه وصل کنید و قفل گوشی را باز کنید.`r`n۲) در تنظیمات گوشی، USB tethering را روشن کنید.`r`n۳) چند ثانیه صبر کنید و در برنامه «بازخوانی» را بزنید.`r`n۴) اگر آداپتور پیدا نشد، کابل یا درگاه USB دیگری امتحان کنید.`r`n۵) اگر IP دارید ولی نام سایت‌ها باز نمی‌شود، «تست اینترنت و DNS» را اجرا کنید.`r`n۶) در صورت نیاز «تعمیر خودکار IP و DNS» را اجرا کنید؛ پیش از تغییر، نسخه پشتیبان گرفته می‌شود و تأیید شما لازم است.`r`n`r`nبرای انتقال فایل، USB mode گوشی را جداگانه روی File Transfer (MTP) قرار دهید. پشتیبانی هم‌زمان MTP و tethering به مدل گوشی بستگی دارد.",
+ "راهنمای اتصال یک‌کلیکی`r`n`r`n۱) گوشی را با کابل دیتادار به رایانه وصل و قفل آن را باز کنید.`r`n۲) یک‌بار در Developer options گوشی، USB debugging را روشن کنید.`r`n۳) اولین بار که دکمه «اتصال یک‌کلیکی» را می‌زنید، روی گوشی پیام «Allow USB debugging» ظاهر می‌شود؛ آن را (با گزینه Always allow) تأیید کنید.`r`n۴) از این پس هیچ تأییدیه‌ای روی رایانه یا گوشی لازم نیست: با یک کلیک، USB tethering فعال و IP/DNS به‌صورت خودکار اصلاح می‌شود.`r`n۵) برای دیدن حافظه گوشی، دکمه «مشاهده حافظه گوشی» را بزنید؛ حالت MTP خودکار فعال و پوشه گوشی باز می‌شود.`r`n`r`nنکته: اگر ADB در دسترس نباشد، برنامه تلاش می‌کند آن را خودکار نصب کند؛ در غیر این صورت کافی است USB tethering را در گوشی روشن کنید.",
  "راهنمای عیب‌یابی", [Windows.Forms.MessageBoxButtons]::OK, [Windows.Forms.MessageBoxIcon]::Information) | Out-Null
 })
 
-$fix.Add_Click({
- if(!$admin){[Windows.Forms.MessageBox]::Show("برنامه را با Run as administrator اجرا کنید."); return}
- $a=SelectedAdapter; if(!$a){AddLog "آداپتور USB انتخاب نشده است."; return}
+function Repair-SelectedAdapter {
+ if(!$admin){ AddLog "برای تعمیر شبکه، برنامه را با Run as administrator اجرا کنید."; $state.Text="دسترسی مدیر لازم است."; return $false }
+ $a=SelectedAdapter; if(!$a){ AddLog "آداپتور USB انتخاب نشده است."; return $false }
  try {
-  $state.Text="در حال آماده‌سازی تعمیر..."
+  $state.Text="در حال تعمیر خودکار IP و DNS..."
   $backupDir = Join-Path $env:LOCALAPPDATA "USB Internet Pro Plus\Backups"
   New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
   $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
@@ -316,18 +441,17 @@ $fix.Add_Click({
   $cfgBefore = Get-NetIPConfiguration -InterfaceIndex $a.ifIndex | Format-List * | Out-String
   $dnsBefore = Get-DnsClientServerAddress -InterfaceIndex $a.ifIndex | Format-List * | Out-String
   [IO.File]::WriteAllText($backupFile, "Adapter: $($a.Name)`r`n$cfgBefore`r`n$dnsBefore", [Text.Encoding]::UTF8)
-  $confirm = [Windows.Forms.MessageBox]::Show("تنظیمات فعلی آداپتور در این مسیر ذخیره شد:`r`n$backupFile`r`n`r`nتنظیم DHCP و DNS به حالت خودکار بازگردانده شود؟", "تأیید تعمیر شبکه", [Windows.Forms.MessageBoxButtons]::YesNo, [Windows.Forms.MessageBoxIcon]::Question)
-  if($confirm -ne [Windows.Forms.DialogResult]::Yes){ AddLog "عملیات تعمیر توسط کاربر لغو شد."; return }
-  $state.Text="در حال اصلاح IP و DNS..."
   if($a.Status -ne "Up"){Enable-NetAdapter -Name $a.Name -Confirm:$false -ErrorAction SilentlyContinue; Start-Sleep 2}
   Set-NetIPInterface -InterfaceIndex $a.ifIndex -AddressFamily IPv4 -Dhcp Enabled
   Set-DnsClientServerAddress -InterfaceIndex $a.ifIndex -ResetServerAddresses
   ipconfig.exe /flushdns | Out-Null
   AddLog "DHCP و DNS خودکار برای $($a.Name) بازگردانده شد. نسخه پشتیبان: $backupFile"
-  $state.Text="تنظیمات اصلاح شد؛ تست اینترنت را اجرا کنید."
+  $state.Text="تنظیمات به‌صورت خودکار اصلاح شد."
   ScanAdapters
- } catch { AddLog "خطای تعمیر: $($_.Exception.Message)"; $state.Text="تعمیر کامل نشد." }
-})
+  return $true
+ } catch { AddLog "خطای تعمیر: $($_.Exception.Message)"; $state.Text="تعمیر کامل نشد."; return $false }
+}
+$fix.Add_Click({ Repair-SelectedAdapter | Out-Null })
 $test.Add_Click({
  $a=SelectedAdapter; if(!$a){return}
  try {
@@ -352,43 +476,77 @@ $test.Add_Click({
 })
 
 $homeConnect.Add_Click({
-  $a = SelectedAdapter
-  if(!$a) {
-    [Windows.Forms.MessageBox]::Show("گوشی یا آداپتور USB پیدا نشد.`r`n`r`n۱) گوشی را با کابل دیتادار وصل کنید.`r`n۲) قفل گوشی را باز کنید.`r`n۳) USB tethering را روشن کنید و دوباره تلاش کنید.",
-      "اتصال گوشی", [Windows.Forms.MessageBoxButtons]::OK, [Windows.Forms.MessageBoxIcon]::Information) | Out-Null
-    $tabs.SelectedTab = $toolsPage
-    $refresh.PerformClick()
-    $tabs.SelectedTab = $homePage
-    return
-  }
-  AddLog "شروع بررسی ساده از صفحه اصلی."
-  $test.PerformClick()
-  if($state.Text -match "تأیید نشد|DNS مشکل دارد|برقرار نشد|ناموفق|تعمیر کامل نشد") {
-    $answer = [Windows.Forms.MessageBox]::Show("در بررسی، یک مشکل احتمالی دیده شد.`r`nآیا می‌خواهید تنظیمات IP و DNS آداپتور USB به حالت خودکار بازگردد؟`r`n`r`nپیش از تغییر، نسخه پشتیبان ذخیره می‌شود.",
-      "پیشنهاد تعمیر", [Windows.Forms.MessageBoxButtons]::YesNo, [Windows.Forms.MessageBoxIcon]::Question)
-    if($answer -eq [Windows.Forms.DialogResult]::Yes) {
-      $fix.PerformClick()
-      Start-Sleep -Seconds 2
-      $test.PerformClick()
+  $homeConnect.Enabled = $false
+  try {
+    $homeStatus.ForeColor = [Drawing.Color]::FromArgb(37,99,235)
+    $homeStatus.Text = "در حال اتصال خودکار..."
+    try { [Windows.Forms.Application]::DoEvents() } catch {}
+
+    # ۱) تلاش برای فعال‌سازی خودکار USB tethering از طریق ADB (بدون تأیید روی رایانه)
+    $adbState = "no-adb"
+    if(-not $script:AdbPath){ $script:AdbPath = Find-Adb }
+    if(-not $script:AdbPath){ $script:AdbPath = Install-PlatformTools }
+    if($script:AdbPath){
+      AddLog "ADB: $($script:AdbPath)"
+      $homeStatus.Text = "اگر پیام «Allow USB debugging» روی گوشی آمد، یک‌بار تأیید کنید."
+      try { [Windows.Forms.Application]::DoEvents() } catch {}
+      $adbState = Ensure-AdbDevice -WaitSeconds 60
+      AddLog "وضعیت دستگاه ADB: $adbState"
+      if($adbState -eq "device"){
+        $a0 = SelectedAdapter
+        if(-not ($a0 -and $a0.Status -eq "Up")){ Enable-UsbTethering | Out-Null; Start-Sleep -Seconds 3 }
+      }
+    } else {
+      AddLog "ADB در دسترس نیست؛ از آداپتور RNDIS استفاده می‌شود (USB tethering را در گوشی روشن کنید)."
     }
-  }
-  $homeStatus.Text = $state.Text
-  if($state.Text -match "در دسترس هستند") { $homeStatus.ForeColor = [Drawing.Color]::ForestGreen }
-  elseif($state.Text -match "مشکل|ناموفق|تأیید نشد|برقرار نشد") { $homeStatus.ForeColor = [Drawing.Color]::DarkOrange }
-  else { $homeStatus.ForeColor = [Drawing.Color]::FromArgb(37,99,235) }
+
+    # ۲) شناسایی آداپتور
+    ScanAdapters
+    try { [Windows.Forms.Application]::DoEvents() } catch {}
+    $a = SelectedAdapter
+
+    # ۳) تعمیر خودکار IP/DNS بدون هیچ تأییدیه‌ای
+    if($a){ Repair-SelectedAdapter | Out-Null; Start-Sleep -Seconds 2 }
+
+    # ۴) تست اینترنت
+    $test.PerformClick()
+    try { [Windows.Forms.Application]::DoEvents() } catch {}
+
+    # ۵) نمایش وضعیت نهایی
+    $homeStatus.Text = $state.Text
+    if($state.Text -match "در دسترس هستند"){ $homeStatus.ForeColor = [Drawing.Color]::ForestGreen }
+    elseif($state.Text -match "مشکل|ناموفق|تأیید نشد|برقرار نشد"){ $homeStatus.ForeColor = [Drawing.Color]::DarkOrange }
+    else { $homeStatus.ForeColor = [Drawing.Color]::FromArgb(37,99,235) }
+
+    if(-not $a -and $adbState -ne "device"){
+      $homeStatus.Text = "گوشی پیدا نشد. کابل دیتادار را وصل و USB debugging را یک‌بار فعال کنید."
+      $homeStatus.ForeColor = [Drawing.Color]::Firebrick
+    }
+  } finally { $homeConnect.Enabled = $true }
 })
-$homeFiles.Add_Click({ $browse.PerformClick() })
+function Open-PhoneStorage {
+ AddLog "آماده‌سازی دسترسی به حافظه گوشی..."
+ $st = "no-adb"
+ if(-not $script:AdbPath){ $script:AdbPath = Find-Adb }
+ if(-not $script:AdbPath){ $script:AdbPath = Install-PlatformTools }
+ if($script:AdbPath){
+  $st = Ensure-AdbDevice -WaitSeconds 30
+  AddLog "وضعیت ADB برای حافظه: $st"
+  if($st -eq "device"){
+   Set-UsbFileTransfer | Out-Null
+   Start-Sleep -Seconds 2
+   $r = Invoke-Adb -Arguments @("shell","ls","-la","/sdcard")
+   if($r.Ok -and $r.Output){ AddLog "محتوای Internal storage (/sdcard):`r`n$($r.Output)" }
+  }
+ }
+ try { Start-Process explorer.exe "shell:MyComputerFolder" } catch { AddLog "خطا در باز کردن This PC: $($_.Exception.Message)" }
+ $homeStatus.Text = "پنجره This PC باز شد؛ روی نام گوشی کلیک کنید تا حافظه را ببینید."
+ $homeStatus.ForeColor = [Drawing.Color]::FromArgb(124,58,237)
+}
+$homeFiles.Add_Click({ Open-PhoneStorage })
 $homeHelp.Add_Click({ $guide.PerformClick() })
 
-$browse.Add_Click({
- AddLog "باز کردن بخش This PC برای دسترسی به گوشی از طریق MTP."
- [Windows.Forms.MessageBox]::Show(
- "برای انتقال فایل:`r`n۱) گوشی را با کابل وصل و قفل صفحه را باز کنید.`r`n۲) اعلان USB گوشی را باز کنید و «File Transfer / MTP» را انتخاب کنید.`r`n۳) در پنجره This PC، نام گوشی را باز کنید و وارد Internal shared storage شوید.`r`n۴) فایل‌ها را با Copy/Paste یا Drag & Drop جابه‌جا کنید.`r`n`r`nاگر گوشی دیده نمی‌شود، کابل دیگری امتحان کنید و گوشی را باز نگه دارید.",
- "راهنمای دسترسی به حافظه گوشی",
- [Windows.Forms.MessageBoxButtons]::OK,
- [Windows.Forms.MessageBoxIcon]::Information) | Out-Null
- Start-Process explorer.exe "shell:MyComputerFolder"
-})
+$browse.Add_Click({ Open-PhoneStorage })
 $save.Add_Click({
  $dlg=New-Object Windows.Forms.SaveFileDialog; $dlg.Filter="Text report (*.txt)|*.txt"; $dlg.FileName="USB-Internet-Report.txt"
  if($dlg.ShowDialog() -eq "OK"){[IO.File]::WriteAllText($dlg.FileName,$script:report,[Text.Encoding]::UTF8); [Windows.Forms.MessageBox]::Show("گزارش ذخیره شد.") | Out-Null}

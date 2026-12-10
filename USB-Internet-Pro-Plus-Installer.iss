@@ -1,5 +1,5 @@
 ﻿#define MyAppName "USB Internet Pro Plus"
-#define MyAppVersion "1.0.6"
+#define MyAppVersion "1.0.7"
 #define MyAppPublisher "USB Internet Pro Plus"
 
 [Setup]
@@ -12,7 +12,7 @@ DefaultDirName={autopf}\USB Internet Pro Plus
 DefaultGroupName={#MyAppName}
 OutputDir=Output
 OutputBaseFilename=USB-Internet-Pro-Plus-Setup-{#MyAppVersion}
-ArchitecturesInstallIn64BitMode=x64
+ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -21,7 +21,7 @@ UninstallDisplayName={#MyAppName}
 Uninstallable=yes
 SetupLogging=yes
 SetupIconFile=USB-Internet-Pro-Plus.ico
-VersionInfoVersion=1.0.6.0
+VersionInfoVersion=1.0.7.0
 VersionInfoProductName={#MyAppName}
 VersionInfoDescription=USB tethering diagnostics and Android MTP helper
 DisableProgramGroupPage=yes
@@ -44,4 +44,3 @@ Name: "{group}\USB Internet Pro Plus"; Filename: "{app}\Run-USB-Internet-Pro-Plu
 Name: "{commondesktop}\USB Internet Pro Plus"; Filename: "{app}\Run-USB-Internet-Pro-Plus.bat"; IconFilename: "{app}\USB-Internet-Pro-Plus.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Run-USB-Internet-Pro-Plus.bat"; IconFilename: "{app}\USB-Internet-Pro-Plus.ico"; Description: "اجرای USB Internet Pro Plus"; Flags: postinstall nowait skipifsilent

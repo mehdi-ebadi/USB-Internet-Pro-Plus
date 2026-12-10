@@ -1,6 +1,6 @@
 ﻿@echo off
 setlocal
-title USB Internet Pro Plus - Free 1.0.6
+title USB Internet Pro Plus - Free 1.0.7
 cd /d "%~dp0"
 net session >nul 2>&1
 if %errorlevel% neq 0 (
