@@ -1,5 +1,5 @@
 ﻿#define MyAppName "USB Internet Pro Plus"
-#define MyAppVersion "1.0.7"
+#define MyAppVersion "1.5.2"
 #define MyAppPublisher "USB Internet Pro Plus"
 
 [Setup]
@@ -16,12 +16,12 @@ ArchitecturesInstallIn64BitMode=x64compatible
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-PrivilegesRequired=admin
+PrivilegesRequired=lowest
 UninstallDisplayName={#MyAppName}
 Uninstallable=yes
 SetupLogging=yes
 SetupIconFile=USB-Internet-Pro-Plus.ico
-VersionInfoVersion=1.0.7.0
+VersionInfoVersion=1.5.2.0
 VersionInfoProductName={#MyAppName}
 VersionInfoDescription=USB tethering diagnostics and Android MTP helper
 DisableProgramGroupPage=yes
@@ -31,8 +31,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
 Source: "USB-Internet-Pro-Plus.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Route-Manager.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Run-USB-Internet-Pro-Plus.bat"; DestDir: "{app}"; Flags: ignoreversion
-Source: "راهنمای-فارسی.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Guide-fa.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "CHANGELOG-AND-ROADMAP.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "USB-Internet-Pro-Plus.ico"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -40,7 +41,10 @@ Source: "USB-Internet-Pro-Plus.ico"; DestDir: "{app}"; Flags: ignoreversion
 Name: "desktopicon"; Description: "ایجاد میانبر روی دسکتاپ"; GroupDescription: "میانبرها:"
 
 [Icons]
-Name: "{group}\USB Internet Pro Plus"; Filename: "{app}\Run-USB-Internet-Pro-Plus.bat"; IconFilename: "{app}\USB-Internet-Pro-Plus.ico"
-Name: "{commondesktop}\USB Internet Pro Plus"; Filename: "{app}\Run-USB-Internet-Pro-Plus.bat"; IconFilename: "{app}\USB-Internet-Pro-Plus.ico"; Tasks: desktopicon
+Name: "{autoprograms}\USB Internet Pro Plus"; Filename: "{app}\Run-USB-Internet-Pro-Plus.bat"; IconFilename: "{app}\USB-Internet-Pro-Plus.ico"
+Name: "{autodesktop}\USB Internet Pro Plus"; Filename: "{app}\Run-USB-Internet-Pro-Plus.bat"; IconFilename: "{app}\USB-Internet-Pro-Plus.ico"; Tasks: desktopicon
 
 [Run]
+
+[UninstallRun]
+Filename: "{sys}\reg.exe"; Parameters: "delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v USBInternetProPlus /f"; Flags: runhidden; RunOnceId: "RemoveUSBInternetProPlusStartup"

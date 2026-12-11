@@ -1,47 +1,267 @@
-﻿USB Internet Pro Plus — Free Edition
-نسخه 1.0.7 — اتصال و دسترسی یک‌کلیکی
-[✓] اتصال یک‌کلیکی به اینترنت: با یک کلیک، USB tethering از طریق ADB فعال و IP/DNS خودکار اصلاح می‌شود
-[✓] حذف کامل پیام‌های تأیید (Yes/No) روی رایانه در مسیر اتصال، تعمیر و مشاهده حافظه
-[✓] تنها تأیید لازم، پیام «Allow USB debugging» روی گوشی است که فقط یک‌بار نمایش داده می‌شود
-[✓] مشاهده یک‌کلیکی حافظه گوشی: فعال‌سازی خودکار MTP و باز شدن پوشه گوشی در This PC
-[✓] لایه ADB با یافتن خودکار adb.exe و نصب خودکار platform-tools در صورت نبود
-[✓] نمایش فهرست پوشه /sdcard گوشی در گزارش عملیات (در صورت اتصال ADB)
-[✓] حفظ نسخه پشتیبان خودکار از تنظیمات شبکه پیش از تعمیر (بدون نیاز به تأیید)
-[✓] بازگشت نرم به روش آداپتور RNDIS در صورت نبود ADB
-[✓] سازگاری با Inno Setup 7: Build-Installer.bat نسخه ۷ را ترجیح می‌دهد و .iss با شناسه x64compatible ساخته می‌شود
+﻿USB Internet Pro Plus Free 1.5.2
+- Added an optional per-user Windows logon startup setting on the Home page; it is off by default and does not require administrator privileges.
+- When enabled, the app registers its current script path under HKCU\Software\Microsoft\Windows\CurrentVersion\Run. At logon it starts hidden in the notification area instead of opening the large main window.
+- The startup entry is reconciled at launch, so moving a portable folder and starting the app again updates the registered path. Disabling the checkbox removes the entry; the installer removes it during uninstall.
+- Added a second, separately opt-in setting to enable continuous USB monitoring/self-healing only when the app is launched automatically at Windows logon. It remains off by default; enabling it does not bypass the existing Administrator requirement for system-level repairs.
+- Startup mode uses the existing tray icon and timers; it does not create duplicate network samplers.
+- Static source/archive checks only; PowerShell parsing, registry behavior, logon startup, and tray behavior still require Windows 10/11 runtime validation.
 
-نسخه 1.0.6
+USB Internet Pro Plus Free 1.5.1
+- Expanded the floating dashboard to a compact 420x390 live panel with a 60-sample download/upload graph based on the existing traffic history; no duplicate network sampler or extra probes are created.
+- Added live connection-quality text and the current auto-monitor/self-healing state to the mini dashboard.
+- Added Windows notification-area balloon alerts only when the observed USB network-link state transitions between ready, disconnected, or attention-needed; the notice describes link state, not verified end-to-end Internet access.
+- Kept the existing Connect, Repair, and Full App actions and the same underlying permission/safety behavior.
+- Updated installer and launcher version metadata. Static source and archive checks can be performed in this package; PowerShell parsing, WinForms rendering, notification behavior, DPI, and Windows 10/11 runtime testing still require a Windows host.
 
-موارد افزوده/بهبود‌یافته:
-- نشانگر رنگی وضعیت شبکه (متصل، بدون IP/Gateway، قطع)
-- نشانگر تقریبی شناسایی دستگاه Android/MTP
-- نمایش نام دستگاه‌های MTP در گزارش اطلاعات سیستم
-- دکمه کپی گزارش به حافظه موقت
-- دکمه باز کردن تنظیمات آداپتورهای شبکه ویندوز
-- بهبود پیام‌های راهنما و مستندات
-- اصلاح و تکمیل پروژه نصب‌کننده Inno Setup
-- افزودن آیکون اختصاصی و فایل Build-Installer.bat برای ساخت Setup.exe
-- اجرای BAT با تغییر مسیر کاری به پوشه برنامه
+USB Internet Pro Plus Free 1.5.0
+- Added a compact floating Mini Dashboard (400x270) opened from the Windows notification-area icon by double-click or the tray menu.
+- The mini panel displays the existing live USB network status, selected adapter summary, and download/upload rates; it reuses existing counters rather than running duplicate samplers.
+- Added quick Connect, Repair, and Full App actions. Connect and Repair invoke the same existing application workflows and permissions as their main-window counterparts.
+- The mini panel is positioned near the bottom-right of the primary display, stays above other windows while visible, and hides (rather than exits) when its close button is used.
+- The tray menu now exposes both Mini Dashboard and Full App. Existing background monitoring continues while the mini panel is hidden.
+- No network settings, routing preferences, static IP configuration, or custom DNS values are changed by opening or using the mini panel.
+- Package integrity and static source checks are performed for this archive. Windows PowerShell parsing, WinForms behavior, multi-monitor/DPI behavior, and installer compilation still require validation on Windows 10/11.
 
-محدودیت‌های انتشار:
-- فایل Setup.exe در این محیط ساخته نشده؛ کامپایل .iss باید روی ویندوز با Inno Setup انجام شود.
-- EXE مستقل از PowerShell در این بسته ساخته نشده است.
-- اجرای واقعی و تست سخت‌افزاری روی Windows 10/11 انجام نشده است.
-- برای عرضه عمومی، امضای کد و آزمون روی چند مدل گوشی توصیه می‌شود.
+USB Internet Pro Plus Free 1.4.9
+- Added a Windows notification-area icon with Open, Check/Connect, auto-monitor toggle, and Exit actions.
+- Minimize and ordinary window-close now hide the application to the notification area; monitoring timers remain active.
+- Added compact initial window dimensions, DPI-aware scaling, resizable tab layout, and scrollable feature pages for smaller displays.
+- Added responsive horizontal anchoring for wide cards, charts, and primary controls.
+- Full Exit remains available from the tray menu and preserves the existing route-backup shutdown confirmation.
+- Validation in this package: archive integrity and SHA256 manifest. Windows GUI behavior still requires testing on Windows 10/11 at different DPI/scaling settings.
 
-برای ساخت نصب‌کننده روی ویندوز:
-1) Inno Setup 7 (یا 6) را از وب‌سایت رسمی نصب کنید.
-2) تمام فایل‌های این پوشه را کنار هم نگه دارید.
+USB Internet Pro Plus Free 1.4.8
+
+- افزودن گزینه اختیاری «پایش و تعمیر خودکار اتصال USB» در صفحه خانه؛ این قابلیت به‌صورت پیش‌فرض خاموش است و فقط پس از فعال‌سازی صریح کاربر اجرا می‌شود.
+- پایش هر ۱۵ ثانیه با آزمون TCP مقید به IPv4 آداپتور USB؛ خرابی موقت با دو شکست متوالی تأیید می‌شود تا از تعمیرهای بی‌مورد جلوگیری شود.
+- تشخیص کامل لایه‌ای پس از تأیید اختلال و اجرای تعمیرهای محدود؛ DNS کاملاً خالی نیز در بررسی دوره‌ای و فقط با DHCP فعال به‌صورت خودکار بازیابی می‌شود: فعال‌سازی آداپتور فقط در وضعیت Disabled، تمدید DHCP فقط با DHCP فعال و IP/Gateway نامعتبر، و بازگردانی DNS خودکار فقط در صورت خالی بودن DNS و فعال بودن DHCP.
+- تهیه snapshot از وضعیت IP/DNS پیش از هر تلاش تعمیر؛ IP ثابت و DNS سفارشی دست‌نخورده باقی می‌مانند.
+- محدودیت ایمنی: حداقل ۱۲۰ ثانیه فاصله بین تلاش‌های تعمیر و حداکثر ۳ تلاش در هر نشست؛ پس از رسیدن به سقف، پایش ادامه دارد ولی تغییر خودکار متوقف می‌شود.
+- اگر برنامه دسترسی Administrator نداشته باشد، پایش و تشخیص انجام می‌شود اما تغییرات مدیریتی خودکار اجرا نمی‌شوند؛ برنامه UAC را به‌صورت ناخواسته یا مکرر نمایش نمی‌دهد.
+- پایش فقط تا زمان بازبودن برنامه فعال است؛ با بستن برنامه متوقف می‌شود. خرابی کابل، خاموش بودن USB tethering، مشکل درایور یا نبود اینترنت موبایل از ویندوز قابل تعمیر قطعی نیست و ممکن است به اقدام کاربر نیاز داشته باشد.
+- آزمون PowerShell و تست سخت‌افزاری Windows 10/11 و Xiaomi در این محیط انجام نشده‌اند؛ پیش از استفاده روزمره روی دستگاه واقعی اعتبارسنجی شوند.
+
+USB Internet Pro Plus Free 1.4.7
+
+- افزودن موتور تشخیص لایه‌ای و فقط‌خواندنی برای تفکیک مشکلات آداپتور، وضعیت Link، آدرس IPv4، DHCP، Gateway، مسیر پیش‌فرض USB، DNS و دسترسی اینترنتی.
+- تغییر دکمه «اطلاعات سیستم» به «تشخیص علت اتصال»؛ گزارش تشخیص به‌همراه چک‌لیست موفق/ناموفق ثبت می‌شود و اطلاعات سیستم و مسیرهای پیش‌فرض نیز همچنان در همان گزارش حفظ شده‌اند.
+- آزمون DNS مستقیماً با DNS Serverهای تنظیم‌شده روی آداپتور USB انجام می‌شود تا موفقیت DNS از مسیر Wi-Fi/Ethernet به‌اشتباه به USB نسبت داده نشود.
+- آزمون TCP به مقصد 1.1.1.1:443 با Bind صریح به IPv4 آداپتور USB انجام می‌شود؛ بنابراین اینترنت مسیرهای دیگر، نتیجه سلامت USB را جعل نمی‌کند.
+- تشخیص جداگانه نبود RNDIS، آداپتور غیرفعال/Down، IP نامعتبر یا APIPA، Gateway مفقود، Route مفقود، DNS مفقود/ناموفق و قطع دسترسی بالادستی.
+- گردش «تشخیص و تعمیر خودکار» قبل و بعد از تعمیر گزارش تشخیصی می‌سازد و نتیجه نهایی را بر اساس آزمون‌های مقید به همان آداپتور اعلام می‌کند.
+- عدم پاسخ Ping به Gateway به‌تنهایی خرابی تلقی نمی‌شود؛ ممکن است ICMP در گوشی یا شبکه فیلتر شده باشد.
+- اقدامات ترمیمی همچنان محدود و محافظه‌کارانه‌اند: فعال‌سازی آداپتور انتخابی، تمدید DHCP فقط در صورت فعال بودن DHCP، بازگردانی DNS خودکار فقط وقتی DHCP فعال و DNS خالی است، و پاک‌سازی کش DNS. IP ثابت و DNS سفارشی تغییر نمی‌کنند.
+- علت‌های فیزیکی/سمت گوشی مانند کابل معیوب، خاموش بودن USB tethering، درایور خراب، نبود دیتای موبایل یا محدودیت اپراتور از داده‌های ویندوز همیشه قابل تفکیک قطعی نیستند؛ برنامه این موارد را به‌عنوان علت محتمل گزارش می‌کند و ادعای تعمیر خودکار آن‌ها را ندارد.
+- آزمون نحوی PowerShell و اجرای واقعی روی Windows 10/11، Xiaomi و شبکه USB در این محیط غیر ویندوزی انجام نشده‌اند و باید روی دستگاه واقعی تأیید شوند.
+
+USB Internet Pro Plus Free 1.4.6
+
+- بهبود بازیابی اتصال USB پس از قطع و وصل کابل؛ اگر آداپتور RNDIS پس از پایان بازه اولیه ۹۰ ثانیه دوباره ظاهر شود، برنامه روند بازیابی را دوباره آغاز می‌کند.
+- تشخیص تغییر وضعیت آداپتور از Down به Up و اجرای خودکار تست اینترنت پس از فعال‌شدن پیوند شبکه.
+- در روند بازیابی، آداپتور تنها زمانی آماده تست تلقی می‌شود که وضعیت آن Up باشد؛ شناسایی صرف آداپتور Down دیگر باعث اعلام اتصال نمی‌شود.
+- بازیابی بدون پنجره‌های هشدار تکراری انجام می‌شود و نتیجه در وضعیت صفحه اصلی و گزارش ثبت می‌شود.
+- محدودیت حفظ شده: برنامه نمی‌تواند USB tethering گوشی را از ویندوز روشن کند؛ این مرحله همچنان به تنظیم گوشی وابسته است.
+- بسته‌بندی و هش‌ها به‌روزرسانی شدند. اجرای PowerShell و تست سخت‌افزاری باید روی Windows 10/11 انجام شود.
+
+USB Internet Pro Plus Free 1.4.5
+- Changed the repair workflow into a one-click, low-risk sequence: enable a disabled selected USB adapter, renew DHCP only when IPv4 DHCP is already enabled and IP/Gateway is missing, and reset DNS to DHCP only when no DNS server is configured.
+- Removed repeated per-action confirmation prompts. Clicking Diagnose & Repair is the user's consent for these bounded actions; Windows UAC is still required for administrative changes.
+- Static IPv4 configuration and any configured custom DNS servers remain untouched.
+- Added post-repair checks for gateway reachability, DNS resolution, and outbound HTTPS connectivity; results are written to the operation log.
+- Windows PowerShell parsing and runtime tests on Windows 10/11 and Xiaomi hardware remain unverified in this environment.
+
+USB Internet Pro Plus Free 1.4.4
+- Added a conservative Self-Healing workflow for the selected USB/RNDIS adapter.
+- Detects adapter disabled state, missing/invalid DHCP IPv4 configuration, missing gateway, and missing DNS configuration.
+- With explicit user approval, can enable the adapter, renew an already-enabled DHCP lease, and restore DHCP-provided DNS only when DHCP is enabled and no DNS server is configured.
+- Never overwrites manually configured static IPv4 settings or existing custom DNS servers; records a pre-repair configuration snapshot and verifies IPv4/Gateway after actions.
+- Flushes the local DNS resolver cache and reports whether network repair succeeded or whether phone tethering, cable, or driver intervention is still required.
+- This is not able to toggle USB tethering on the phone or repair a physically damaged cable/driver automatically. Windows PowerShell parsing, Windows 10/11 runtime, Xiaomi device testing, and installer compilation remain unverified in this non-Windows environment.
+
+USB Internet Pro Plus Free 1.4.3
+- Added post-transition verification for automatic Failover and Failback. The helper now rereads the live IPv4 default-route table and effective metrics after applying interface metrics.
+- Failover is accepted only when an active backup interface is among the lowest-effective-metric winners; Failback is accepted only when USB is among the winners.
+- If verification fails or no IPv4 default route remains, the helper treats the transition as failed and attempts to roll back to the interface metrics captured immediately before the transition.
+- This verifies Windows route preference, not end-to-end Internet reachability; the existing TCP probes remain responsible for connection-health checks.
+- Windows PowerShell parsing, Windows 10/11 runtime behavior, physical Xiaomi USB tethering, and Inno Setup compilation still require validation on a Windows machine.
+
+USB Internet Pro Plus Free 1.4.2
+- Made Wi-Fi/Ethernet failover fully optional: USB tethering and USB-only routing work without any Wi-Fi/Ethernet adapter.
+- If automatic failover is enabled but no alternate IPv4 default route is present, the app stays in USB-only mode, does not attempt route changes, and keeps monitoring for a backup route.
+- If a Wi-Fi/Ethernet default route appears later, the app detects it and makes failover available without requiring the user to reapply the USB route.
+- During the first failover, newly connected alternate interfaces are added to the route backup with their current AutomaticMetric/InterfaceMetric values before any transition; Restore can therefore recover their actual pre-failover settings.
+- The UI now explicitly explains that Wi-Fi is not required for normal USB tethering and that automatic failover is an optional enhancement.
+- Windows 10/11 runtime tests, actual USB-only operation, late Wi-Fi attachment, failover/failback, and Inno Setup compilation still require validation on a Windows machine.
+
+USB Internet Pro Plus Free 1.4.1
+
+توسعه‌های نسخه 1.4.1 — Automatic Internet Failover:
+- افزودن گزینه اختیاری برای جابه‌جایی خودکار بین USB و مسیر پشتیبان Wi-Fi/Ethernet. این گزینه به‌صورت پیش‌فرض خاموش است و فقط با انتخاب کاربر فعال می‌شود.
+- بررسی سلامت اینترنت USB هر ۵ ثانیه با TCP probe مقید به IP آداپتور USB؛ مقصد دوم 8.8.8.8:443 در صورت عدم موفقیت مقصد اول 1.1.1.1:443 آزمایش می‌شود.
+- پس از ۳ نمونه ناموفق متوالی، Metric آداپتور USB به 9000 تغییر می‌کند و Metric اولیه رابط‌های پشتیبان از نسخه پشتیبان بازگردانده می‌شود.
+- پس از ۳ نمونه موفق متوالی از USB، Metric آن به 5 بازمی‌گردد و آداپتورهای پشتیبان به Metric بالا منتقل می‌شوند.
+- افزودن rollback در صورت شکست انتقال Metricها؛ وضعیت فعلی رابط‌های قابل دسترس قبل از تغییر خوانده و در صورت خطا بازیابی می‌شود.
+- الزام اجرای برنامه با Administrator برای پایش خودکار؛ در این حالت فقط یک UAC هنگام اجرای برنامه لازم است و helperهای تغییر مسیر در همان نشست بدون درخواست UAC جداگانه اجرا می‌شوند.
+- افزودن هشدار هنگام خروج، اگر نسخه پشتیبان مسیر هنوز فعال باشد؛ کاربر می‌تواند تنظیمات قبلی را بازگرداند یا مسیر فعلی را حفظ کند.
+- خاموش‌کردن گزینه Failover مسیر جاری را تغییر نمی‌دهد؛ در حالت پشتیبان، بازگشت دستی از دکمه Restore انجام می‌شود.
+
+محدودیت‌ها و ملاحظات نسخه 1.4.1:
+- Failover فقط زمانی کار می‌کند که برنامه باز و در حال اجرا باشد؛ سرویس پس‌زمینه یا سوئیچ هنگام خاموشی برنامه ایجاد نشده است.
+- سلامت اتصال بر اساس TCP به دو مقصد عمومی سنجیده می‌شود؛ فیلترینگ مقصدها می‌تواند باعث تشخیص نادرست شود.
+- فقط رابط‌های دارای مسیر پیش‌فرض IPv4 و فعال در زمان تهیه نسخه پشتیبان کاندید پشتیبان هستند.
+- قابلیت فقط IPv4 Interface Metric را مدیریت می‌کند؛ DNS، IPv6، VPN و Routeهای اختصاصی تغییر داده نمی‌شوند.
+- اجرای واقعی روی Windows 10/11 و آزمایش قطع اینترنت گوشی، قطع کابل، بازگشت اتصال، Wi-Fi و Ethernet در این محیط انجام نشده است.
+
+USB Internet Pro Plus Free 1.4.0
+- Added a dedicated Internet Routing page to explicitly prefer a selected USB/RNDIS adapter for IPv4 default-route traffic.
+- Added an elevated helper that requests Windows UAC only when the user confirms a route change.
+- Before changing metrics, the helper backs up AutomaticMetric and InterfaceMetric for every interface currently carrying an IPv4 default route.
+- The selected USB interface is assigned a low metric and competing default-route interfaces a high metric; IP addresses, DHCP configuration, DNS servers, and route entries are not modified.
+- Added post-change verification that the USB interface actually owns the lowest effective IPv4 default-route metric. If verification or application fails, the helper attempts to restore the saved metrics.
+- Added a Restore action that replays the saved metric/automatic-metric settings. The UI prevents a second route change while an earlier backup remains unrestored.
+- Route changes require explicit confirmation and Windows UAC; no route change is automatic.
+- Windows 10/11 runtime validation, multi-NIC/VPN testing, UAC testing, and Inno Setup compilation remain required. This release is not certified on physical hardware.
+
+Next recommended stage (1.4.1): add optional connection-aware fallback to the previously active interface, with explicit opt-in, recovery timers, and automatic rollback only after verified USB route failure. Keep the current manual route controls as the safe default.
+
+USB Internet Pro Plus Free 1.3.4
+- Added read-only IPv4 default-route diagnostics to the system report, including interface name, gateway, route metric, interface metric, effective metric, and whether the route belongs to the selected USB adapter.
+- Added a route-presence note to the USB connectivity test; the application does not modify routes or metrics.
+- Corrected release metadata in the launcher, installer, and Persian guide to consistently report version 1.3.4.
+- Updated the Xiaomi first-connection guide to consistently document the 90-second RNDIS detection window.
+- Windows runtime testing and Inno Setup compilation remain required; this release has not been certified on physical hardware.
+
+USB Internet Pro Plus Free 1.3.3
+- Added automatic USB/RNDIS reconnection monitoring after an adapter that was previously present disappears.
+- When the adapter returns within 90 seconds, the app refreshes the adapter list and automatically re-tests the USB internet route.
+- Replaced disruptive USB disconnect/reconnect message boxes with non-blocking status text and log entries. No extra confirmation is requested during recovery.
+- Recovery timeout is reported in the dashboard and log without interrupting the user with a modal dialog.
+- Existing Xiaomi/Redmi/POCO tethering instructions and manual 90-second first-connection flow are preserved.
+- Windows hardware testing and Inno Setup compilation remain required before release certification.
+
+USB Internet Pro Plus — نسخه 1.3.2
+
+بهبود راهنمای اتصال Xiaomi / Redmi / POCO:
+- شناسایی اطلاعات دستگاه اندرویدی متصل از Windows PnP و نمایش نام/سازنده در پیام اتصال، در صورت ارائه اطلاعات توسط درایور.
+- راهنمای دو مسیر متداول Xiaomi: Settings > Portable hotspot و در برخی نسخه‌ها Connection & sharing > Portable hotspot.
+- توضیح روشن در برنامه که معمولاً پنجره تأیید جداگانه‌ای روی گوشی شیائومی ظاهر نمی‌شود و کاربر باید کلید USB tethering را در تنظیمات گوشی روشن کند.
+- افزایش زمان تشخیص خودکار آداپتور USB/RNDIS از ۶۰ به ۹۰ ثانیه و ثبت وضعیت انتظار در گزارش.
+- پیام‌ها و وضعیت‌های راهنمای اتصال با زبان رابط (انگلیسی پیش‌فرض/فارسی انتخابی) هماهنگ شدند.
+- پس از شناسایی آداپتور، فهرست شبکه بازخوانی و تست اینترنت بدون درخواست تأیید تعمیر شبکه اجرا می‌شود.
+
+محدودیت‌ها و آزمون‌ها:
+- ویندوز به‌صورت عمومی نمی‌تواند کلید USB tethering گوشی اندرویدی را بدون مجوز ویژه یا تعامل روی گوشی روشن کند؛ برنامه این محدودیت را شفاف توضیح می‌دهد.
+- شناسایی نام/سازنده گوشی وابسته به داده‌های Windows PnP و درایور است و ممکن است اطلاعات عمومی یا ناقص باشد.
+- اجرای واقعی روی گوشی Xiaomi و Windows 10/11 و بررسی نحوی با Windows PowerShell باید در محیط ویندوز انجام شود؛ این محیط، ویندوزی نیست.
+
+USB Internet Pro Plus — نسخه 1.3.1
+
+اصلاح اتصال USB برای گوشی‌های Xiaomi / Redmi / POCO:
+- دکمه اتصال در صورت نبود آداپتور RNDIS، راهنمای دقیق Settings > Portable hotspot > USB tethering را نمایش می‌دهد.
+- پس از بستن راهنما، برنامه تا ۶۰ ثانیه هر ۲ ثانیه آداپتور USB/RNDIS را بررسی می‌کند.
+- پس از شناسایی آداپتور، فهرست شبکه بازخوانی و تست اینترنت به‌صورت خودکار اجرا می‌شود.
+- در مسیر اتصال، پنجره تأیید تعمیر خودکار IP/DNS حذف شد؛ تعمیر شبکه فقط با انتخاب کاربر از بخش مربوط انجام می‌شود.
+- برنامه ادعا نمی‌کند که می‌تواند پنجره یا کلید USB tethering را از ویندوز روی گوشی باز/فعال کند؛ اندروید این کار را به‌صورت عمومی و بدون مجوز ویژه ارائه نمی‌دهد.
+
+محدودیت‌ها و آزمون‌ها:
+- فعال‌کردن USB tethering در Xiaomi باید روی خود گوشی انجام شود؛ مسیر منو ممکن است با نسخه MIUI/HyperOS تفاوت جزئی داشته باشد.
+- شناسایی خودکار پس از روشن‌کردن کلید، به درایور RNDIS و کابل داده سالم وابسته است.
+- اجرای واقعی روی گوشی Xiaomi و Windows 10/11 و کامپایل Setup.exe باید آزمایش شود.
+
+USB Internet Pro Plus — نسخه 1.3.0
+
+تغییرات این نسخه:
+- زبان پیش‌فرض رابط کاربری انگلیسی است و انتخاب فارسی از فهرست زبان در سربرگ برنامه امکان‌پذیر است. تغییر زبان بدون راه‌اندازی مجدد اعمال می‌شود.
+- عنوان پنجره، زبانه‌ها، کنترل‌های اصلی، برچسب‌های پایش و ستون‌های جدول چندآداپتوری بر اساس زبان انتخابی تغییر می‌کنند.
+- نمایش اطلاعات دستگاه گوشی از Windows Plug-and-Play: نامی که درایور ارائه می‌کند، سازنده در صورت ارائه توسط Windows و شناسه PnP.
+- اطلاعات مدل/سازنده فقط در صورت ارائه توسط درایور نمایش داده می‌شود؛ برنامه از روی شناسه ناقص، مدل گوشی را حدس نمی‌زند.
+- گزارش اطلاعات سیستم نیز نام دستگاه، سازنده، وضعیت و PnP Instance ID را ثبت می‌کند.
+- قابلیت‌های پایش چند آداپتور، ترافیک زنده، کیفیت TCP، هشدار مصرف، MTP و تعمیر شبکه حفظ شده‌اند.
+
+محدودیت‌ها و آزمون‌ها:
+- شناسایی گوشی به اطلاعاتی وابسته است که Windows PnP و درایور ارائه می‌کنند؛ ممکن است بعضی مدل‌ها فقط با نام عمومی یا بدون نام سازنده نمایش داده شوند.
+- ترجمه رشته‌های اصلی رابط و وضعیت‌های متداول انجام شده است؛ گزارش عملیاتی و برخی پیام‌های خطای جزئی ممکن است همچنان انگلیسی یا فارسی باشند.
+- تغییر خودکار مسیر پیش‌فرض اینترنت ویندوز در این نسخه انجام نمی‌شود؛ این کار به مرحله جداگانه با پشتیبان‌گیری و امکان بازگردانی نیاز دارد.
+- اجرای واقعی PowerShell، تغییر زبان در محیط ویندوز، شناسایی گوشی واقعی و کامپایل Setup.exe باید روی Windows 10/11 آزموده شوند.
+
+USB Internet Pro Plus — Free Edition
+نسخه 1.2.0
+
+توسعه‌های نسخه 1.2.0:
+- افزودن صفحه «چند آداپتور» برای پایش هم‌زمان تمام آداپتورهای شناسایی‌شده USB/RNDIS.
+- خواندن مستقل شمارنده‌های دریافت و ارسال هر InterfaceIndex.
+- محاسبه سرعت دریافت و ارسال مجزا برای هر آداپتور با زمان‌سنج مستقل.
+- نمایش وضعیت آداپتور، IPv4، سرعت لحظه‌ای و شمارنده تجمعی Windows در جدول.
+- نمایش مجموع سرعت آداپتورهای موجود و ترافیک محاسبه‌شده در نشست جاری.
+- حذف ردیف آداپتورهای جداشده و پاک‌سازی نمونه قبلی آن‌ها.
+- به‌روزرسانی امن‌تر نام فایل راهنمای فارسی در بسته نصب با نام ASCII برای جلوگیری از مشکل کدگذاری نام فایل.
+- حفظ صفحات خانه، ابزارهای بیشتر، مانیتور تک‌آداپتور، کیفیت اتصال، MTP و تعمیر شبکه.
+
+محدودیت‌ها و نکات دقت نسخه 1.2.0:
+- نرخ‌های چندآداپتوری از شمارنده‌های Windows محاسبه می‌شوند؛ اولین نمونه فقط مبنای محاسبه است و سرعت آن صفر نمایش داده می‌شود.
+- مجموع نشست از زمان اجرای برنامه محاسبه می‌شود و مصرف هنگام بسته‌بودن برنامه را شامل نمی‌شود.
+- شمارنده تجمعی Windows ممکن است شامل ترافیک محلی و غیراینترنتی نیز باشد.
+- این صفحه مسیر پیش‌فرض اینترنت Windows را تغییر نمی‌دهد و هیچ آداپتوری را خودکار برتر اعلام نمی‌کند.
+- صفحه چندآداپتوری فعلاً پایش هم‌زمان را انجام می‌دهد؛ انتخاب مسیر اینترنت و تغییر metric/route عمداً خودکار نشده تا از قطع اتصال یا تغییر ناخواسته مسیر جلوگیری شود.
+- زبان رابط کاربری این نسخه همچنان فارسی است؛ انتخاب زبان انگلیسی/فارسی به‌عنوان قابلیت مستقل نسخه بعدی باقی مانده است.
+- اجرای واقعی PowerShell، اتصال چند گوشی/آداپتور و کامپایل Setup.exe باید روی Windows 10/11 انجام شود؛ این محیط ویندوزی نیست.
+
+برای ساخت نصب‌کننده:
+1) Inno Setup 7 را نصب کنید.
+2) تمام فایل‌های پوشه را کنار هم نگه دارید.
 3) Build-Installer.bat را اجرا کنید.
-4) فایل Setup در پوشه Output ایجاد می‌شود.
-
-این فرایند Setup.exe نصب‌کننده را می‌سازد، نه EXE مستقل برنامه.
+4) خروجی Setup در پوشه Output ساخته می‌شود.
 
 
-نسخه 1.0.6 — رابط کاربری ساده‌تر و مدرن‌تر
-[✓] صفحه اصلی با یک اقدام اصلی
-[✓] جداسازی ابزارهای فنی در زبانه جداگانه
-[✓] وضعیت اتصال به زبان ساده
-[✓] دسترسی سریع به راهنما و حافظه گوشی
-[✓] حفظ تأیید کاربر و پشتیبان‌گیری قبل از تعمیر
-[ ] اجرای آزمون روی ویندوز واقعی و کامپایل نهایی Setup
+توسعه‌های نسخه 1.1.0:
+- افزودن صفحه مستقل «کیفیت اتصال» برای پایش دوره‌ای اتصال شبکه USB.
+- اندازه‌گیری زمان برقراری اتصال TCP به مقصد 1.1.1.1 روی پورت 443 با Bind صریح به IPv4 آداپتور انتخاب‌شده؛ این سنجه به‌صورت مستقیم از آداپتور انتخابی انجام می‌شود.
+- نمایش تأخیر آخرین نمونه، درصد نمونه‌های ناموفق در پنجره حداکثر ۶۰ نمونه و نمودار روند تأخیر.
+- نمونه‌برداری هر ۵ ثانیه هنگام بازبودن صفحه کیفیت اتصال؛ برای کاهش بار، هنگام مشاهده صفحات دیگر تست انجام نمی‌شود.
+- پاک‌کردن نمونه‌های نمودار با فرمان مستقل.
+- تکمیل گزارش اطلاعات سیستم با فهرست همه آداپتورهای USB/RNDIS شناسایی‌شده.
+- حفظ امکانات مانیتور ترافیک، تاریخچه مصرف، هشدارها، MTP و تعمیر شبکه نسخه 1.0.9.
+
+محدودیت‌ها و نکات دقت نسخه 1.1.0:
+- مقدار نمایش‌داده‌شده زمان برقراری TCP به 1.1.1.1:443 است؛ Ping/ICMP RTT نیست و کیفیت همه مقصدهای اینترنت را تضمین نمی‌کند.
+- درصد عدم موفقیت فقط بر اساس نمونه‌های گرفته‌شده در زمان بازبودن صفحه کیفیت محاسبه می‌شود؛ زمان‌های بسته‌بودن برنامه یا صفحه لحاظ نمی‌شوند.
+- در این نسخه انتخاب و پایش ترافیک همچنان برای یک آداپتور انتخاب‌شده در هر لحظه است؛ وجود چند آداپتور شناسایی و در گزارش فهرست می‌شود، اما مصرف چند آداپتور به‌صورت هم‌زمان تجمیع نمی‌شود.
+- شناسایی نام/مدل گوشی وابسته به نامی است که درایور Windows و PnP ارائه می‌کنند؛ همه سازندگان و مدل‌ها قابل تشخیص قطعی نیستند.
+- اجرای واقعی PowerShell، اتصال گوشی و کامپایل Setup.exe باید روی Windows 10/11 انجام شود؛ این محیط ویندوزی نیست.
+
+برای ساخت نصب‌کننده:
+1) Inno Setup 7 را نصب کنید.
+2) تمام فایل‌های پوشه را کنار هم نگه دارید.
+3) Build-Installer.bat را اجرا کنید.
+4) خروجی Setup در پوشه Output ساخته می‌شود.
+
+نسخه 1.0.9:
+- پایش تغییر آداپتورهای USB/RNDIS در پس‌زمینه؛ تشخیص اضافه/حذف یا تغییر وضعیت آداپتور در بازه تقریبی ۴ ثانیه.
+- حفظ آداپتور انتخاب‌شده پس از بازخوانی، در صورت باقی‌ماندن همان InterfaceIndex.
+- هشدار اختیاری قطع و وصل‌شدن آداپتور USB؛ این هشدار به‌صورت پیش‌فرض خاموش است.
+- ثبت تاریخچه دلتاهای دریافت و ارسال به‌صورت CSV روزانه در %LOCALAPPDATA%\USB Internet Pro Plus\UsageHistory.
+- نمایش مجموع دریافت، ارسال و ترافیک روز جاری؛ داده‌های ذخیره‌شده پس از بستن برنامه باقی می‌مانند.
+- هشدار اختیاری عبور از سقف مصرف روزانه با مقدار قابل تنظیم بر حسب MB؛ پیش‌فرض هشدار خاموش و حد اولیه 1024 MB است.
+- ذخیره تنظیمات هشدار در فایل monitor-settings.json.
+- تفکیک تاریخ روز؛ در صورت بازماندن برنامه از نیمه‌شب عبور کند، شمارنده روز جدید از تاریخچه همان روز آغاز می‌شود.
+- حفظ صفحه مانیتور زنده و قابلیت‌های قبلی.
+
+محدودیت‌ها و نکات دقت:
+- مصرف روزانه از زمان اجرای مانیتور و بر اساس اختلاف شمارنده آداپتور ثبت می‌شود؛ مصرف پیش از اجرای برنامه در آن روز قابل بازیابی نیست.
+- داده‌ها کل ترافیک آداپتور USB هستند، نه صرفاً ترافیک اینترنت یا یک برنامه خاص.
+- اگر برنامه بسته باشد، داده‌های بازه خاموشی ثبت نمی‌شوند؛ مقدار ثبت‌شده در روز جاری ممکن است کمتر از مصرف واقعی باشد.
+- هشدار قطع/وصل بر اساس حضور آداپتور شبکه سازگار RNDIS/USB است، نه تشخیص فیزیکی کابل یا همه حالت‌های MTP.
+- فایل CSV روزانه در پوشه پروفایل کاربر ذخیره می‌شود؛ حذف آن، تاریخچه همان روز را پاک می‌کند.
+- اجرای واقعی PowerShell، اتصال گوشی و کامپایل Setup.exe باید روی Windows 10/11 انجام شود؛ این محیط ویندوزی نیست.
+
+برای ساخت نصب‌کننده:
+1) Inno Setup 7 را نصب کنید.
+2) تمام فایل‌های پوشه را کنار هم نگه دارید.
+3) Build-Installer.bat را اجرا کنید.
+4) خروجی Setup در پوشه Output ساخته می‌شود.
+
+نسخه 1.0.8:
+- افزودن صفحه مستقل مانیتور زنده ترافیک USB، سرعت دریافت/ارسال، شمارنده تجمعی آداپتور و نمودار ۶۰ نمونه.
+
+نسخه 1.0.7:
+- اصلاح مسیر راهنمای فارسی، اجرای عادی بدون Administrator، تست TCP/DNS مقید به IPv4 آداپتور و بهبود شناسایی آداپتورهای USB.

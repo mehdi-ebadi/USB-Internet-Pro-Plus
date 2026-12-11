@@ -24,4 +24,4 @@
 
 اجرا
 - Run-USB-Internet-Pro-Plus.bat را اجرا کنید.
-- برای ساخت نصب‌کننده، Inno Setup 7 (یا 6) را نصب و Build-Installer.bat را اجرا کنید؛ خروجی در پوشه Output ساخته می‌شود.
+- برای ساخت نصب‌کننده، Inno Setup 7 را نصب و Build-Installer.bat را اجرا کنید؛ خروجی در پوشه Output ساخته می‌شود.
